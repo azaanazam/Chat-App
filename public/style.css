@@ -1,0 +1,239 @@
+body{
+  margin:0;
+  font-family:Arial;
+  background:#0b1220;
+  color:white;
+
+  font-size:clamp(14px, 2.5vw, 16px);
+}
+
+/* LOGIN */
+.login{
+  position:fixed;
+  inset:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#0b1220;
+}
+
+.login-box{
+  background:#111827;
+  padding:25px;
+  border-radius:15px;
+  width:280px;
+  text-align:center;
+}
+
+.login-box input{
+  width:100%;
+  padding:12px;
+  margin-top:10px;
+  border:none;
+  border-radius:10px;
+  background:#1e293b;
+  color:white;
+  font-size:1rem;
+}
+
+.login-box button{
+  width:100%;
+  margin-top:10px;
+  padding:12px;
+  border:none;
+  background:#38bdf8;
+  border-radius:10px;
+  cursor:pointer;
+  font-size:1rem;
+}
+
+/* APP */
+.app{
+  display:flex;
+  height:100vh;
+}
+
+/* SIDEBAR */
+.sidebar{
+  width:260px;
+  background:linear-gradient(180deg,#0f172a,#111827);
+  padding:15px;
+}
+
+#users div{
+  padding:10px;
+  background:#1e293b;
+  margin-top:8px;
+  border-radius:10px;
+  font-size:0.95rem;
+}
+
+/* CHAT */
+.chat{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+}
+
+/* TOP BAR */
+.topbar{
+  display:none;
+  background:#38bdf8;
+  color:black;
+  text-align:center;
+  padding:12px;
+  font-weight:bold;
+  position:sticky;
+  top:0;
+  font-size:1rem;
+  animation:slide 0.4s ease;
+}
+
+@keyframes slide{
+  from{transform:translateY(-100%);opacity:0;}
+  to{transform:translateY(0);opacity:1;}
+}
+
+/* MESSAGES */
+#messages{
+  flex:1;
+  padding:15px;
+  overflow-y:auto;
+}
+
+.message{
+  background:#1e293b;
+  padding:10px;
+  margin-bottom:10px;
+  border-radius:10px;
+  max-width:60%;
+  font-size:0.95rem;
+  line-height:1.4;
+}
+
+/* INPUT */
+.input-bar{
+  display:flex;
+  padding:10px;
+  background:#0f172a;
+  border-top:1px solid #1e293b;
+}
+
+.input-bar input{
+  flex:1;
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  background:#1e293b;
+  color:white;
+  font-size:1rem;
+}
+
+.input-bar button{
+  margin-left:10px;
+  padding:12px 20px;
+  border:none;
+  background:#38bdf8;
+  border-radius:10px;
+  cursor:pointer;
+  font-size:1rem;
+}
+
+/* TYPING */
+#typing{
+  padding-left:15px;
+  color:#94a3b8;
+  font-size:0.95rem;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+/* TABLET */
+@media(max-width:1024px){
+  .sidebar{
+    width:220px;
+  }
+
+  .message{
+    max-width:75%;
+  }
+}
+
+/* MOBILE */
+@media(max-width:768px){
+
+  .app{
+    flex-direction:column;
+  }
+
+  .sidebar{
+    width:100%;
+    height:auto;
+    display:flex;
+    overflow-x:auto;
+    gap:10px;
+    padding:10px;
+  }
+
+  #users{
+    display:flex;
+    gap:10px;
+  }
+
+  #users div{
+    flex-shrink:0;
+    white-space:nowrap;
+    font-size:0.95rem;
+  }
+
+  .chat{
+    height:100%;
+  }
+
+  #messages{
+    padding:10px;
+  }
+
+  .message{
+    max-width:85%;
+  }
+
+  .input-bar{
+    position:sticky;
+    bottom:0;
+    padding:8px;
+  }
+
+  .input-bar input,
+  .input-bar button{
+    font-size:1rem;
+  }
+
+  .topbar{
+    font-size:0.95rem;
+    padding:10px;
+  }
+}
+
+/* SMALL MOBILE */
+@media(max-width:420px){
+
+  body{
+    font-size:15px;
+  }
+
+  .message{
+    font-size:0.9rem;
+  }
+
+  .topbar{
+    font-size:0.9rem;
+  }
+
+  .input-bar input,
+  .input-bar button{
+    font-size:0.95rem;
+  }
+}
